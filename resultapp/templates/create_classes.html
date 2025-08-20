@@ -1,0 +1,35 @@
+{% extends 'admin_base.html'%}
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+    <h2 class="mb-4"><i class="fas fa-plus-circle me-1"></i>Create Student Classes</h2>
+
+    {% if messages %}
+        {% for m in messages %}
+            <div class="alert alert-{% if m.tags == 'errors' %}danger{% else %}{{m.tags}}{% endif %} alert-dismissible fade show" role="alert"> {{m}} <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        {% endfor %}
+    {% endif %}
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="classname" class="form-label">Class Name</label>
+            <input type="text" class="form-control" id="classname" placeholder="Enter Your Class" name="classname" required>
+            <small class="form-text text-muted">e.g., First, Second, Sixth</small>
+        </div>
+        <div class="mb-3">
+            <label for="classnamenumeric" class="form-label">Class Name In Numeric</label>
+            <input type="text" class="form-control" id="classnamenumeric" placeholder="Enter Class In Numeric" name="classnamenumeric" required>
+            <small class="form-text text-muted">e.g., 1, 2, 6</small>
+        </div>
+        <div class="mb-3">
+            <label for="section" class="form-label">Section</label>
+            <input type="text" class="form-control" id="section" placeholder="Enter section" name="section" required>
+            <small class="form-text text-muted">e.g., A, B, C</small>
+        </div>
+        <button type="submit" class="btn btn-primary"> <i class="fas fa-check-circle me-1"></i>Create Class</button>
+    </form>
+</div>
+{% endblock %}

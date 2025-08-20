@@ -1,0 +1,81 @@
+{% extends 'base.html'%}
+
+{% block content %}
+<div class="container py-5" id="example">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header text-center">
+                    <h4 class="font-weight-light my-4"><i class="fas fa-search me-1"></i>Student  Result Details</h4>
+                    <div class="card-body p-4">
+                        {% if messages %}
+                        {% for m in messages %}
+                        <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{m.tags}}{% endif %} alert-dismissible fade show"
+                            role="alert"> {{m}} <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                        <p><strong>Student Name:</strong> {{ student.name }} </p>
+                        <p><strong>Roll ID:</strong> {{ student.roll_id }} </p>
+                        <p><strong>Class:</strong> {{ student.student_class.class_name }} - {{ student.student_class.section }} </p>
+                        {% if results %}
+                        <table class="table table-bordered table-hover mt-4 text-center shadow  table-striped">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Subjects</th>
+                                    <th>Marks Obtained</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in results %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ result.subject.subject_name }}</td>
+                                    <td>{{ result.marks }}</td>
+                                </tr>
+                                {% endfor %}
+                                <tr>
+                                    <td colspan="2">Total Marks</td>
+                                    <td><strong>{{ total_marks }}</strong>out of <strong>{{ max_total }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">Percentage</td>
+                                    <td><strong>{{ percentage }}%</strong></td>
+                                </tr>
+                            </tbody>
+                            <tr>
+                                <td colspan="3">
+                                    <i class="fas fa-print me-1" style="cursor: pointer" onclick="printResult()"></i>
+                                </td>
+                            </tr>
+                        </table>
+                        {% else %}
+                        <div class="alert alert-warning" role="alert">
+                            <i class="fas fa-exclamation-triangle me-1"></i> No results found for the provided Roll ID and Class.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function printResult() {
+    var Content = document.getElementById("example").innerHTML;
+    var win = window.open('', '', 'height=500,width=800');
+    win.document.write('<html><head><title>Print Result</title>');
+    win.document.write('<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">');
+    win.document.write('<style>@media print { body { -webkit-print-color-adjust: exact; } }</style>');
+    win.document.write('</head><body>');
+    win.document.write(Content);
+    win.document.write('</body></html>');
+    win.document.close();
+    win.print();
+} 
+</script>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'admin_base.html'%}
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+    <h2 class="mb-4"><i class="fas fa-edit me-1"></i>Edit Results - {{ student.name }}</h2>
+
+    {% if messages %}
+        {% for m in messages %}
+            <div class="alert alert-{% if m.tags == 'errors' %}danger{% else %}{{m.tags}}{% endif %} alert-dismissible fade show" role="alert"> {{m}} <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        {% endfor %}
+    {% endif %}
+
+    <form action="" method="post" class="card p-4 shadow mb-4 bg-white rounded border-0">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label"><strong>Class :</strong></label>
+            <div>{{ student.student_class.class_name }} ( {{ student.student_class.section }} )</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label"><strong>FullName :</strong></label>
+            <div>{{ student.name }}</div>
+        </div>
+
+        <h5 class="mt-4">Subjects and Marks</h5>
+        <div class="row">
+            {% for res in results %}
+            <div class="col-md-6 mb-3">
+                <label class="form-label"><strong>{{ res.subject.subject_name }} :</strong></label>
+                 <input type="hidden" name="id[]" value="{{ res.id }}">
+                <input type="number" name="marks[]" class="form-control" value="{{ res.marks }}" required>
+            </div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary"> <i class="fas fa-edit me-1"></i>Update Result</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+       const form = document.querySelector('form');
+       form.addEventListener('submit', ()=>{
+        const ids = form.querySelectorAll('input[name="id"]');
+        const marks = form.querySelectorAll('input[name="marks"]');
+
+        ids.forEach(input=> input.name = "id[]");
+        marks.forEach(input=> input.name = "marks[]");
+       });
+    });
+</script>
+
+{% endblock %}
